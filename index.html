@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JOSIAHMODZ7">
   <title>JOSIAHMODZ7 | PS5 Save Tools &amp; Custom Apps</title>
   <meta name="description" content="JOSIAHMODZ7 makes simple PS5 save tools and custom desktop apps. Download Josiah Saves and JOSIAH SAVE EDITOR for Windows, macOS, and Linux.">
   <meta name="theme-color" content="#06060b">
@@ -11,6 +17,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,12 +28,18 @@
         <span class="brand-mark" aria-hidden="true">J7</span>
         <span class="brand-name">JOSIAHMODZ7</span>
       </a>
-      <nav class="nav" aria-label="Main navigation">
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
         <a href="#apps">Apps</a>
         <a href="#downloads">Downloads</a>
         <a href="#about">About</a>
+        <a class="nav-ext" href="https://github.com/JOSIAHMODZ7" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
       </nav>
       <a class="btn btn-small btn-ghost header-cta" href="https://github.com/JOSIAHMODZ7" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
@@ -191,5 +204,39 @@
       <p class="footer-note">Unofficial fan tools. Not affiliated with Sony Interactive Entertainment.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      if (!header || !toggle || !nav) return;
+
+      function setOpen(open) {
+        header.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(!header.classList.contains('nav-open'));
+      });
+
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+        if (header.classList.contains('nav-open') && !header.contains(event.target)) setOpen(false);
+      });
+    })();
+  </script>
 </body>
 </html>
